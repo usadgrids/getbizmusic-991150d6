@@ -9,138 +9,63 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
-import { Route as SubmitRouteImport } from './routes/submit'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as QuickPayRouteImport } from './routes/quick-pay'
-import { Route as PricingRouteImport } from './routes/pricing'
-import { Route as PlaceholderRouteImport } from './routes/placeholder'
-import { Route as McpRouteImport } from './routes/mcp'
-import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
-import { Route as EditAdRouteImport } from './routes/edit-ad'
-import { Route as DesignRouteImport } from './routes/design'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AllianceRouteImport } from './routes/alliance'
-import { Route as AdminRouteImport } from './routes/admin'
-import { Route as ActivateRouteImport } from './routes/activate'
-import { Route as CityRouteImport } from './routes/$city'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as SdcountyIndexRouteImport } from './routes/sdcounty.index'
-import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as CityRouteImport } from './routes/$city'
+import { Route as ActivateRouteImport } from './routes/activate'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AllianceRouteImport } from './routes/alliance'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DesignRouteImport } from './routes/design'
+import { Route as EditAdRouteImport } from './routes/edit-ad'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as McpRouteImport } from './routes/mcp'
+import { Route as PlaceholderRouteImport } from './routes/placeholder'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as QuickPayRouteImport } from './routes/quick-pay'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SubmitRouteImport } from './routes/submit'
+import { Route as UnsubscribeRouteImport } from './routes/unsubscribe'
 import { Route as CityIndexRouteImport } from './routes/$city.index'
-import { Route as TermsMembershipRouteImport } from './routes/terms.membership'
-import { Route as TermsAiAuditRouteImport } from './routes/terms.ai-audit'
-import { Route as SdcountySlugRouteImport } from './routes/sdcounty.$slug'
-import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
-import { Route as DesignReturnRouteImport } from './routes/design.return'
-import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
-import { Route as AdminTestEmailsRouteImport } from './routes/admin.test-emails'
-import { Route as AdminDisputesRouteImport } from './routes/admin.disputes'
-import { Route as AdminCampaignsRouteImport } from './routes/admin.campaigns'
-import { Route as AdAdNumberRouteImport } from './routes/ad.$adNumber'
-import { Route as ActivateArtworkRouteImport } from './routes/activate_.artwork'
-import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
-import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
-import { Route as CityActivateRouteImport } from './routes/$city.activate'
 import { Route as CitySlugRouteImport } from './routes/$city.$slug'
-import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
-import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
-import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
+import { Route as CityActivateRouteImport } from './routes/$city.activate'
+import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as ActivateArtworkRouteImport } from './routes/activate_.artwork'
+import { Route as AdAdNumberRouteImport } from './routes/ad.$adNumber'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminCampaignsRouteImport } from './routes/admin.campaigns'
+import { Route as AdminDisputesRouteImport } from './routes/admin.disputes'
+import { Route as AdminTestEmailsRouteImport } from './routes/admin.test-emails'
+import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
+import { Route as DesignReturnRouteImport } from './routes/design.return'
+import { Route as EmailUnsubscribeRouteImport } from './routes/email/unsubscribe'
+import { Route as SdcountyIndexRouteImport } from './routes/sdcounty.index'
+import { Route as SdcountySlugRouteImport } from './routes/sdcounty.$slug'
+import { Route as TermsAiAuditRouteImport } from './routes/terms.ai-audit'
+import { Route as TermsMembershipRouteImport } from './routes/terms.membership'
 import { Route as CityAdAdNumberRouteImport } from './routes/$city.ad.$adNumber'
-import { Route as LovableEmailTransactionalSendRouteImport } from './routes/lovable/email/transactional/send'
-import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
-import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
-import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
-import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
-import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
-import { Route as ApiPublicMembershipsDailyRouteImport } from './routes/api/public/memberships/daily'
-import { Route as ApiPublicDirectoryRefreshRouteImport } from './routes/api/public/directory/refresh'
-import { Route as ApiPublicDirectoryAnswersDotjsonRouteImport } from './routes/api/public/directory/answers[.]json'
-import { Route as ApiPublicDirectoryCategoryRouteImport } from './routes/api/public/directory/$category'
-import { Route as ApiPublicCampaignsResendWebhookRouteImport } from './routes/api/public/campaigns/resend-webhook'
+import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
+import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
+import { Route as LovableEmailSuppressionRouteImport } from './routes/lovable/email/suppression'
 import { Route as ApiPublicAdImageAdNumberRouteImport } from './routes/api/public/ad-image.$adNumber'
+import { Route as ApiPublicCampaignsResendWebhookRouteImport } from './routes/api/public/campaigns/resend-webhook'
+import { Route as ApiPublicDirectoryCategoryRouteImport } from './routes/api/public/directory/$category'
+import { Route as ApiPublicDirectoryAnswersDotjsonRouteImport } from './routes/api/public/directory/answers[.]json'
+import { Route as ApiPublicDirectoryRefreshRouteImport } from './routes/api/public/directory/refresh'
+import { Route as ApiPublicMembershipsDailyRouteImport } from './routes/api/public/memberships/daily'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
+import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
+import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
+import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
+import { Route as LovableEmailTransactionalSendRouteImport } from './routes/lovable/email/transactional/send'
 import { Route as ApiPublicDirectoryCategorySlugRouteImport } from './routes/api/public/directory/$category.$slug'
 
-const UnsubscribeRoute = UnsubscribeRouteImport.update({
-  id: '/unsubscribe',
-  path: '/unsubscribe',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SubmitRoute = SubmitRouteImport.update({
-  id: '/submit',
-  path: '/submit',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
-  id: '/robots.txt',
-  path: '/robots.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const QuickPayRoute = QuickPayRouteImport.update({
-  id: '/quick-pay',
-  path: '/quick-pay',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PlaceholderRoute = PlaceholderRouteImport.update({
-  id: '/placeholder',
-  path: '/placeholder',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const McpRoute = McpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
-  id: '/llms.txt',
-  path: '/llms.txt',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EditAdRoute = EditAdRouteImport.update({
-  id: '/edit-ad',
-  path: '/edit-ad',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DesignRoute = DesignRouteImport.update({
-  id: '/design',
-  path: '/design',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AllianceRoute = AllianceRouteImport.update({
-  id: '/alliance',
-  path: '/alliance',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ActivateRoute = ActivateRouteImport.update({
-  id: '/activate',
-  path: '/activate',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CityRoute = CityRouteImport.update({
@@ -148,96 +73,89 @@ const CityRoute = CityRouteImport.update({
   path: '/$city',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ActivateRoute = ActivateRouteImport.update({
+  id: '/activate',
+  path: '/activate',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SdcountyIndexRoute = SdcountyIndexRouteImport.update({
-  id: '/sdcounty/',
-  path: '/sdcounty/',
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => AdminRoute,
+const AllianceRoute = AllianceRouteImport.update({
+  id: '/alliance',
+  path: '/alliance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignRoute = DesignRouteImport.update({
+  id: '/design',
+  path: '/design',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditAdRoute = EditAdRouteImport.update({
+  id: '/edit-ad',
+  path: '/edit-ad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlaceholderRoute = PlaceholderRouteImport.update({
+  id: '/placeholder',
+  path: '/placeholder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuickPayRoute = QuickPayRouteImport.update({
+  id: '/quick-pay',
+  path: '/quick-pay',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubmitRoute = SubmitRouteImport.update({
+  id: '/submit',
+  path: '/submit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UnsubscribeRoute = UnsubscribeRouteImport.update({
+  id: '/unsubscribe',
+  path: '/unsubscribe',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const CityIndexRoute = CityIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => CityRoute,
-} as any)
-const TermsMembershipRoute = TermsMembershipRouteImport.update({
-  id: '/terms/membership',
-  path: '/terms/membership',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TermsAiAuditRoute = TermsAiAuditRouteImport.update({
-  id: '/terms/ai-audit',
-  path: '/terms/ai-audit',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SdcountySlugRoute = SdcountySlugRouteImport.update({
-  id: '/sdcounty/$slug',
-  path: '/sdcounty/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
-  id: '/email/unsubscribe',
-  path: '/email/unsubscribe',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DesignReturnRoute = DesignReturnRouteImport.update({
-  id: '/return',
-  path: '/return',
-  getParentRoute: () => DesignRoute,
-} as any)
-const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
-  id: '/checkout/return',
-  path: '/checkout/return',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminTestEmailsRoute = AdminTestEmailsRouteImport.update({
-  id: '/test-emails',
-  path: '/test-emails',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminDisputesRoute = AdminDisputesRouteImport.update({
-  id: '/disputes',
-  path: '/disputes',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCampaignsRoute = AdminCampaignsRouteImport.update({
-  id: '/campaigns',
-  path: '/campaigns',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdAdNumberRoute = AdAdNumberRouteImport.update({
-  id: '/ad/$adNumber',
-  path: '/ad/$adNumber',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ActivateArtworkRoute = ActivateArtworkRouteImport.update({
-  id: '/activate_/artwork',
-  path: '/activate/artwork',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const Char91DotwellKnownChar93OauthProtectedResourceRoute =
-  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
-    id: '/.well-known/oauth-protected-resource',
-    path: '/.well-known/oauth-protected-resource',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const Char91DotmcpChar93ListToolsRoute =
-  Char91DotmcpChar93ListToolsRouteImport.update({
-    id: '/.mcp/list-tools',
-    path: '/.mcp/list-tools',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const CityActivateRoute = CityActivateRouteImport.update({
-  id: '/activate',
-  path: '/activate',
   getParentRoute: () => CityRoute,
 } as any)
 const CitySlugRoute = CitySlugRouteImport.update({
@@ -245,9 +163,96 @@ const CitySlugRoute = CitySlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => CityRoute,
 } as any)
-const LovableEmailSuppressionRoute = LovableEmailSuppressionRouteImport.update({
-  id: '/lovable/email/suppression',
-  path: '/lovable/email/suppression',
+const CityActivateRoute = CityActivateRouteImport.update({
+  id: '/activate',
+  path: '/activate',
+  getParentRoute: () => CityRoute,
+} as any)
+const Char91DotmcpChar93ListToolsRoute =
+  Char91DotmcpChar93ListToolsRouteImport.update({
+    id: '/.mcp/list-tools',
+    path: '/.mcp/list-tools',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ActivateArtworkRoute = ActivateArtworkRouteImport.update({
+  id: '/activate_/artwork',
+  path: '/activate/artwork',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdAdNumberRoute = AdAdNumberRouteImport.update({
+  id: '/ad/$adNumber',
+  path: '/ad/$adNumber',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCampaignsRoute = AdminCampaignsRouteImport.update({
+  id: '/campaigns',
+  path: '/campaigns',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminDisputesRoute = AdminDisputesRouteImport.update({
+  id: '/disputes',
+  path: '/disputes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTestEmailsRoute = AdminTestEmailsRouteImport.update({
+  id: '/test-emails',
+  path: '/test-emails',
+  getParentRoute: () => AdminRoute,
+} as any)
+const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
+  id: '/checkout/return',
+  path: '/checkout/return',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignReturnRoute = DesignReturnRouteImport.update({
+  id: '/return',
+  path: '/return',
+  getParentRoute: () => DesignRoute,
+} as any)
+const EmailUnsubscribeRoute = EmailUnsubscribeRouteImport.update({
+  id: '/email/unsubscribe',
+  path: '/email/unsubscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SdcountyIndexRoute = SdcountyIndexRouteImport.update({
+  id: '/sdcounty/',
+  path: '/sdcounty/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SdcountySlugRoute = SdcountySlugRouteImport.update({
+  id: '/sdcounty/$slug',
+  path: '/sdcounty/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsAiAuditRoute = TermsAiAuditRouteImport.update({
+  id: '/terms/ai-audit',
+  path: '/terms/ai-audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsMembershipRoute = TermsMembershipRouteImport.update({
+  id: '/terms/membership',
+  path: '/terms/membership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CityAdAdNumberRoute = CityAdAdNumberRouteImport.update({
+  id: '/ad/$adNumber',
+  path: '/ad/$adNumber',
+  getParentRoute: () => CityRoute,
+} as any)
+const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
+  id: '/.lovable/oauth/consent',
+  path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char91DotmcpChar93InvokeToolToolRoute =
@@ -256,72 +261,15 @@ const Char91DotmcpChar93InvokeToolToolRoute =
     path: '/.mcp/invoke-tool/$tool',
     getParentRoute: () => rootRouteImport,
   } as any)
-const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
-  id: '/.lovable/oauth/consent',
-  path: '/.lovable/oauth/consent',
+const LovableEmailSuppressionRoute = LovableEmailSuppressionRouteImport.update({
+  id: '/lovable/email/suppression',
+  path: '/lovable/email/suppression',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CityAdAdNumberRoute = CityAdAdNumberRouteImport.update({
-  id: '/ad/$adNumber',
-  path: '/ad/$adNumber',
-  getParentRoute: () => CityRoute,
-} as any)
-const LovableEmailTransactionalSendRoute =
-  LovableEmailTransactionalSendRouteImport.update({
-    id: '/lovable/email/transactional/send',
-    path: '/lovable/email/transactional/send',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const LovableEmailTransactionalPreviewRoute =
-  LovableEmailTransactionalPreviewRouteImport.update({
-    id: '/lovable/email/transactional/preview',
-    path: '/lovable/email/transactional/preview',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const LovableEmailQueueProcessRoute =
-  LovableEmailQueueProcessRouteImport.update({
-    id: '/lovable/email/queue/process',
-    path: '/lovable/email/queue/process',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
-  id: '/lovable/email/auth/webhook',
-  path: '/lovable/email/auth/webhook',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
-  id: '/lovable/email/auth/preview',
-  path: '/lovable/email/auth/preview',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPublicPaymentsWebhookRoute =
-  ApiPublicPaymentsWebhookRouteImport.update({
-    id: '/api/public/payments/webhook',
-    path: '/api/public/payments/webhook',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicMembershipsDailyRoute =
-  ApiPublicMembershipsDailyRouteImport.update({
-    id: '/api/public/memberships/daily',
-    path: '/api/public/memberships/daily',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicDirectoryRefreshRoute =
-  ApiPublicDirectoryRefreshRouteImport.update({
-    id: '/api/public/directory/refresh',
-    path: '/api/public/directory/refresh',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicDirectoryAnswersDotjsonRoute =
-  ApiPublicDirectoryAnswersDotjsonRouteImport.update({
-    id: '/api/public/directory/answers.json',
-    path: '/api/public/directory/answers.json',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ApiPublicDirectoryCategoryRoute =
-  ApiPublicDirectoryCategoryRouteImport.update({
-    id: '/api/public/directory/$category',
-    path: '/api/public/directory/$category',
+const ApiPublicAdImageAdNumberRoute =
+  ApiPublicAdImageAdNumberRouteImport.update({
+    id: '/api/public/ad-image/$adNumber',
+    path: '/api/public/ad-image/$adNumber',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiPublicCampaignsResendWebhookRoute =
@@ -330,10 +278,62 @@ const ApiPublicCampaignsResendWebhookRoute =
     path: '/api/public/campaigns/resend-webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiPublicAdImageAdNumberRoute =
-  ApiPublicAdImageAdNumberRouteImport.update({
-    id: '/api/public/ad-image/$adNumber',
-    path: '/api/public/ad-image/$adNumber',
+const ApiPublicDirectoryCategoryRoute =
+  ApiPublicDirectoryCategoryRouteImport.update({
+    id: '/api/public/directory/$category',
+    path: '/api/public/directory/$category',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicDirectoryAnswersDotjsonRoute =
+  ApiPublicDirectoryAnswersDotjsonRouteImport.update({
+    id: '/api/public/directory/answers.json',
+    path: '/api/public/directory/answers.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicDirectoryRefreshRoute =
+  ApiPublicDirectoryRefreshRouteImport.update({
+    id: '/api/public/directory/refresh',
+    path: '/api/public/directory/refresh',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicMembershipsDailyRoute =
+  ApiPublicMembershipsDailyRouteImport.update({
+    id: '/api/public/memberships/daily',
+    path: '/api/public/memberships/daily',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
+  id: '/lovable/email/auth/preview',
+  path: '/lovable/email/auth/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
+  id: '/lovable/email/auth/webhook',
+  path: '/lovable/email/auth/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LovableEmailQueueProcessRoute =
+  LovableEmailQueueProcessRouteImport.update({
+    id: '/lovable/email/queue/process',
+    path: '/lovable/email/queue/process',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LovableEmailTransactionalSendRoute =
+  LovableEmailTransactionalSendRouteImport.update({
+    id: '/lovable/email/transactional/send',
+    path: '/lovable/email/transactional/send',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiPublicDirectoryCategorySlugRoute =
@@ -721,116 +721,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/unsubscribe': {
-      id: '/unsubscribe'
-      path: '/unsubscribe'
-      fullPath: '/unsubscribe'
-      preLoaderRoute: typeof UnsubscribeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/submit': {
-      id: '/submit'
-      path: '/submit'
-      fullPath: '/submit'
-      preLoaderRoute: typeof SubmitRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/robots.txt': {
-      id: '/robots.txt'
-      path: '/robots.txt'
-      fullPath: '/robots.txt'
-      preLoaderRoute: typeof RobotsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/quick-pay': {
-      id: '/quick-pay'
-      path: '/quick-pay'
-      fullPath: '/quick-pay'
-      preLoaderRoute: typeof QuickPayRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/placeholder': {
-      id: '/placeholder'
-      path: '/placeholder'
-      fullPath: '/placeholder'
-      preLoaderRoute: typeof PlaceholderRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mcp': {
-      id: '/mcp'
-      path: '/mcp'
-      fullPath: '/mcp'
-      preLoaderRoute: typeof McpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/llms.txt': {
-      id: '/llms.txt'
-      path: '/llms.txt'
-      fullPath: '/llms.txt'
-      preLoaderRoute: typeof LlmsDottxtRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/edit-ad': {
-      id: '/edit-ad'
-      path: '/edit-ad'
-      fullPath: '/edit-ad'
-      preLoaderRoute: typeof EditAdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/design': {
-      id: '/design'
-      path: '/design'
-      fullPath: '/design'
-      preLoaderRoute: typeof DesignRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/alliance': {
-      id: '/alliance'
-      path: '/alliance'
-      fullPath: '/alliance'
-      preLoaderRoute: typeof AllianceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/activate': {
-      id: '/activate'
-      path: '/activate'
-      fullPath: '/activate'
-      preLoaderRoute: typeof ActivateRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$city': {
@@ -840,130 +735,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CityRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/activate': {
+      id: '/activate'
+      path: '/activate'
+      fullPath: '/activate'
+      preLoaderRoute: typeof ActivateRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sdcounty/': {
-      id: '/sdcounty/'
-      path: '/sdcounty'
-      fullPath: '/sdcounty/'
-      preLoaderRoute: typeof SdcountyIndexRouteImport
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/': {
-      id: '/admin/'
-      path: '/'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof AdminRoute
+    '/alliance': {
+      id: '/alliance'
+      path: '/alliance'
+      fullPath: '/alliance'
+      preLoaderRoute: typeof AllianceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/design': {
+      id: '/design'
+      path: '/design'
+      fullPath: '/design'
+      preLoaderRoute: typeof DesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/edit-ad': {
+      id: '/edit-ad'
+      path: '/edit-ad'
+      fullPath: '/edit-ad'
+      preLoaderRoute: typeof EditAdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/placeholder': {
+      id: '/placeholder'
+      path: '/placeholder'
+      fullPath: '/placeholder'
+      preLoaderRoute: typeof PlaceholderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quick-pay': {
+      id: '/quick-pay'
+      path: '/quick-pay'
+      fullPath: '/quick-pay'
+      preLoaderRoute: typeof QuickPayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/submit': {
+      id: '/submit'
+      path: '/submit'
+      fullPath: '/submit'
+      preLoaderRoute: typeof SubmitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unsubscribe': {
+      id: '/unsubscribe'
+      path: '/unsubscribe'
+      fullPath: '/unsubscribe'
+      preLoaderRoute: typeof UnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/$city/': {
       id: '/$city/'
       path: '/'
       fullPath: '/$city/'
       preLoaderRoute: typeof CityIndexRouteImport
-      parentRoute: typeof CityRoute
-    }
-    '/terms/membership': {
-      id: '/terms/membership'
-      path: '/terms/membership'
-      fullPath: '/terms/membership'
-      preLoaderRoute: typeof TermsMembershipRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms/ai-audit': {
-      id: '/terms/ai-audit'
-      path: '/terms/ai-audit'
-      fullPath: '/terms/ai-audit'
-      preLoaderRoute: typeof TermsAiAuditRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sdcounty/$slug': {
-      id: '/sdcounty/$slug'
-      path: '/sdcounty/$slug'
-      fullPath: '/sdcounty/$slug'
-      preLoaderRoute: typeof SdcountySlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/email/unsubscribe': {
-      id: '/email/unsubscribe'
-      path: '/email/unsubscribe'
-      fullPath: '/email/unsubscribe'
-      preLoaderRoute: typeof EmailUnsubscribeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/design/return': {
-      id: '/design/return'
-      path: '/return'
-      fullPath: '/design/return'
-      preLoaderRoute: typeof DesignReturnRouteImport
-      parentRoute: typeof DesignRoute
-    }
-    '/checkout/return': {
-      id: '/checkout/return'
-      path: '/checkout/return'
-      fullPath: '/checkout/return'
-      preLoaderRoute: typeof CheckoutReturnRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/test-emails': {
-      id: '/admin/test-emails'
-      path: '/test-emails'
-      fullPath: '/admin/test-emails'
-      preLoaderRoute: typeof AdminTestEmailsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/disputes': {
-      id: '/admin/disputes'
-      path: '/disputes'
-      fullPath: '/admin/disputes'
-      preLoaderRoute: typeof AdminDisputesRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/campaigns': {
-      id: '/admin/campaigns'
-      path: '/campaigns'
-      fullPath: '/admin/campaigns'
-      preLoaderRoute: typeof AdminCampaignsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/ad/$adNumber': {
-      id: '/ad/$adNumber'
-      path: '/ad/$adNumber'
-      fullPath: '/ad/$adNumber'
-      preLoaderRoute: typeof AdAdNumberRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/activate_/artwork': {
-      id: '/activate_/artwork'
-      path: '/activate/artwork'
-      fullPath: '/activate/artwork'
-      preLoaderRoute: typeof ActivateArtworkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/.well-known/oauth-protected-resource': {
-      id: '/.well-known/oauth-protected-resource'
-      path: '/.well-known/oauth-protected-resource'
-      fullPath: '/.well-known/oauth-protected-resource'
-      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/.mcp/list-tools': {
-      id: '/.mcp/list-tools'
-      path: '/.mcp/list-tools'
-      fullPath: '/.mcp/list-tools'
-      preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/$city/activate': {
-      id: '/$city/activate'
-      path: '/activate'
-      fullPath: '/$city/activate'
-      preLoaderRoute: typeof CityActivateRouteImport
       parentRoute: typeof CityRoute
     }
     '/$city/$slug': {
@@ -973,25 +861,116 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CitySlugRouteImport
       parentRoute: typeof CityRoute
     }
-    '/lovable/email/suppression': {
-      id: '/lovable/email/suppression'
-      path: '/lovable/email/suppression'
-      fullPath: '/lovable/email/suppression'
-      preLoaderRoute: typeof LovableEmailSuppressionRouteImport
+    '/$city/activate': {
+      id: '/$city/activate'
+      path: '/activate'
+      fullPath: '/$city/activate'
+      preLoaderRoute: typeof CityActivateRouteImport
+      parentRoute: typeof CityRoute
+    }
+    '/.mcp/list-tools': {
+      id: '/.mcp/list-tools'
+      path: '/.mcp/list-tools'
+      fullPath: '/.mcp/list-tools'
+      preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.mcp/invoke-tool/$tool': {
-      id: '/.mcp/invoke-tool/$tool'
-      path: '/.mcp/invoke-tool/$tool'
-      fullPath: '/.mcp/invoke-tool/$tool'
-      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/.lovable/oauth/consent': {
-      id: '/.lovable/oauth/consent'
-      path: '/.lovable/oauth/consent'
-      fullPath: '/.lovable/oauth/consent'
-      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+    '/activate_/artwork': {
+      id: '/activate_/artwork'
+      path: '/activate/artwork'
+      fullPath: '/activate/artwork'
+      preLoaderRoute: typeof ActivateArtworkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ad/$adNumber': {
+      id: '/ad/$adNumber'
+      path: '/ad/$adNumber'
+      fullPath: '/ad/$adNumber'
+      preLoaderRoute: typeof AdAdNumberRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/campaigns': {
+      id: '/admin/campaigns'
+      path: '/campaigns'
+      fullPath: '/admin/campaigns'
+      preLoaderRoute: typeof AdminCampaignsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/disputes': {
+      id: '/admin/disputes'
+      path: '/disputes'
+      fullPath: '/admin/disputes'
+      preLoaderRoute: typeof AdminDisputesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/test-emails': {
+      id: '/admin/test-emails'
+      path: '/test-emails'
+      fullPath: '/admin/test-emails'
+      preLoaderRoute: typeof AdminTestEmailsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/checkout/return': {
+      id: '/checkout/return'
+      path: '/checkout/return'
+      fullPath: '/checkout/return'
+      preLoaderRoute: typeof CheckoutReturnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/design/return': {
+      id: '/design/return'
+      path: '/return'
+      fullPath: '/design/return'
+      preLoaderRoute: typeof DesignReturnRouteImport
+      parentRoute: typeof DesignRoute
+    }
+    '/email/unsubscribe': {
+      id: '/email/unsubscribe'
+      path: '/email/unsubscribe'
+      fullPath: '/email/unsubscribe'
+      preLoaderRoute: typeof EmailUnsubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sdcounty/': {
+      id: '/sdcounty/'
+      path: '/sdcounty'
+      fullPath: '/sdcounty/'
+      preLoaderRoute: typeof SdcountyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sdcounty/$slug': {
+      id: '/sdcounty/$slug'
+      path: '/sdcounty/$slug'
+      fullPath: '/sdcounty/$slug'
+      preLoaderRoute: typeof SdcountySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms/ai-audit': {
+      id: '/terms/ai-audit'
+      path: '/terms/ai-audit'
+      fullPath: '/terms/ai-audit'
+      preLoaderRoute: typeof TermsAiAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms/membership': {
+      id: '/terms/membership'
+      path: '/terms/membership'
+      fullPath: '/terms/membership'
+      preLoaderRoute: typeof TermsMembershipRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$city/ad/$adNumber': {
@@ -1001,74 +980,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CityAdAdNumberRouteImport
       parentRoute: typeof CityRoute
     }
-    '/lovable/email/transactional/send': {
-      id: '/lovable/email/transactional/send'
-      path: '/lovable/email/transactional/send'
-      fullPath: '/lovable/email/transactional/send'
-      preLoaderRoute: typeof LovableEmailTransactionalSendRouteImport
+    '/.lovable/oauth/consent': {
+      id: '/.lovable/oauth/consent'
+      path: '/.lovable/oauth/consent'
+      fullPath: '/.lovable/oauth/consent'
+      preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lovable/email/transactional/preview': {
-      id: '/lovable/email/transactional/preview'
-      path: '/lovable/email/transactional/preview'
-      fullPath: '/lovable/email/transactional/preview'
-      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+    '/.mcp/invoke-tool/$tool': {
+      id: '/.mcp/invoke-tool/$tool'
+      path: '/.mcp/invoke-tool/$tool'
+      fullPath: '/.mcp/invoke-tool/$tool'
+      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lovable/email/queue/process': {
-      id: '/lovable/email/queue/process'
-      path: '/lovable/email/queue/process'
-      fullPath: '/lovable/email/queue/process'
-      preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
+    '/lovable/email/suppression': {
+      id: '/lovable/email/suppression'
+      path: '/lovable/email/suppression'
+      fullPath: '/lovable/email/suppression'
+      preLoaderRoute: typeof LovableEmailSuppressionRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/lovable/email/auth/webhook': {
-      id: '/lovable/email/auth/webhook'
-      path: '/lovable/email/auth/webhook'
-      fullPath: '/lovable/email/auth/webhook'
-      preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/lovable/email/auth/preview': {
-      id: '/lovable/email/auth/preview'
-      path: '/lovable/email/auth/preview'
-      fullPath: '/lovable/email/auth/preview'
-      preLoaderRoute: typeof LovableEmailAuthPreviewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/payments/webhook': {
-      id: '/api/public/payments/webhook'
-      path: '/api/public/payments/webhook'
-      fullPath: '/api/public/payments/webhook'
-      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/memberships/daily': {
-      id: '/api/public/memberships/daily'
-      path: '/api/public/memberships/daily'
-      fullPath: '/api/public/memberships/daily'
-      preLoaderRoute: typeof ApiPublicMembershipsDailyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/directory/refresh': {
-      id: '/api/public/directory/refresh'
-      path: '/api/public/directory/refresh'
-      fullPath: '/api/public/directory/refresh'
-      preLoaderRoute: typeof ApiPublicDirectoryRefreshRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/directory/answers.json': {
-      id: '/api/public/directory/answers.json'
-      path: '/api/public/directory/answers.json'
-      fullPath: '/api/public/directory/answers.json'
-      preLoaderRoute: typeof ApiPublicDirectoryAnswersDotjsonRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/directory/$category': {
-      id: '/api/public/directory/$category'
-      path: '/api/public/directory/$category'
-      fullPath: '/api/public/directory/$category'
-      preLoaderRoute: typeof ApiPublicDirectoryCategoryRouteImport
+    '/api/public/ad-image/$adNumber': {
+      id: '/api/public/ad-image/$adNumber'
+      path: '/api/public/ad-image/$adNumber'
+      fullPath: '/api/public/ad-image/$adNumber'
+      preLoaderRoute: typeof ApiPublicAdImageAdNumberRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/campaigns/resend-webhook': {
@@ -1078,11 +1015,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCampaignsResendWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/ad-image/$adNumber': {
-      id: '/api/public/ad-image/$adNumber'
-      path: '/api/public/ad-image/$adNumber'
-      fullPath: '/api/public/ad-image/$adNumber'
-      preLoaderRoute: typeof ApiPublicAdImageAdNumberRouteImport
+    '/api/public/directory/$category': {
+      id: '/api/public/directory/$category'
+      path: '/api/public/directory/$category'
+      fullPath: '/api/public/directory/$category'
+      preLoaderRoute: typeof ApiPublicDirectoryCategoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/directory/answers.json': {
+      id: '/api/public/directory/answers.json'
+      path: '/api/public/directory/answers.json'
+      fullPath: '/api/public/directory/answers.json'
+      preLoaderRoute: typeof ApiPublicDirectoryAnswersDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/directory/refresh': {
+      id: '/api/public/directory/refresh'
+      path: '/api/public/directory/refresh'
+      fullPath: '/api/public/directory/refresh'
+      preLoaderRoute: typeof ApiPublicDirectoryRefreshRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/memberships/daily': {
+      id: '/api/public/memberships/daily'
+      path: '/api/public/memberships/daily'
+      fullPath: '/api/public/memberships/daily'
+      preLoaderRoute: typeof ApiPublicMembershipsDailyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/auth/preview': {
+      id: '/lovable/email/auth/preview'
+      path: '/lovable/email/auth/preview'
+      fullPath: '/lovable/email/auth/preview'
+      preLoaderRoute: typeof LovableEmailAuthPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/auth/webhook': {
+      id: '/lovable/email/auth/webhook'
+      path: '/lovable/email/auth/webhook'
+      fullPath: '/lovable/email/auth/webhook'
+      preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/queue/process': {
+      id: '/lovable/email/queue/process'
+      path: '/lovable/email/queue/process'
+      fullPath: '/lovable/email/queue/process'
+      preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/transactional/send': {
+      id: '/lovable/email/transactional/send'
+      path: '/lovable/email/transactional/send'
+      fullPath: '/lovable/email/transactional/send'
+      preLoaderRoute: typeof LovableEmailTransactionalSendRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/directory/$category/$slug': {

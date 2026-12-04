@@ -14,6 +14,8 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CookieConsent } from "../components/biz/CookieConsent";
 import { GlobalMiniPlayer } from "../components/biz/GlobalMiniPlayer";
+import { ProjectPaused } from "../components/ProjectPaused";
+import { PROJECT_PAUSED } from "../lib/project-status";
 
 function NotFoundComponent() {
   return (
@@ -83,15 +85,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "viewport",
         content: "width=device-width, initial-scale=1, viewport-fit=cover",
       },
-      { title: "Get Biz Music - National City, CA — Nationwide USA Business Advertising" },
-      { name: "description", content: "Advertise your National City business — $49.95/year. Reach customers all year long." },
+      { title: "Get Biz Music — Project Paused" },
+      { name: "description", content: "Get Biz Music is currently paused. Please check back later." },
       { name: "author", content: "BizSpot" },
-      { property: "og:title", content: "Get Biz Music - National City, CA — Nationwide USA Business Advertising" },
-      { property: "og:description", content: "Advertise your National City business — $49.95/year." },
+      { property: "og:title", content: "Get Biz Music — Project Paused" },
+      { property: "og:description", content: "Get Biz Music is currently paused. Please check back later." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Get Biz Music - National City, CA — Nationwide USA Business Advertising" },
-      { name: "twitter:description", content: "Advertise your National City business — $49.95/year." },
+      { name: "twitter:title", content: "Get Biz Music — Project Paused" },
+      { name: "twitter:description", content: "Get Biz Music is currently paused. Please check back later." },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -116,7 +118,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
+        {PROJECT_PAUSED ? <ProjectPaused /> : children}
         <Scripts />
       </body>
     </html>
