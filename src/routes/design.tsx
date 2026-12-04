@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { getStripe, getStripeEnvironment } from "@/lib/stripe";
 import { createDesignCheckout } from "@/lib/design.functions";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
+import { CARD_CHECKOUT_ENABLED, CARD_PAUSED_MESSAGE } from "@/lib/card-checkout";
 
 const searchSchema = z.object({ email: z.string().optional() });
 
@@ -162,21 +163,29 @@ function DesignPage() {
             </div>
           </div>
 
-          <button
-            onClick={startCheckout}
-            disabled={!canPay}
-            className="mt-6 w-full bg-[#D4A24C] text-[#0F2A4A] font-bold py-3 rounded-md hover:bg-[#e0b266] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {loading ? (
-              <span className="inline-flex items-center gap-2 justify-center"><Loader2 size={16} className="animate-spin" /> Starting…</span>
-            ) : (
-              "Yes — Design My Ad for $49.95"
-            )}
-          </button>
+          {CARD_CHECKOUT_ENABLED ? (
+            <>
+              <button
+                onClick={startCheckout}
+                disabled={!canPay}
+                className="mt-6 w-full bg-[#D4A24C] text-[#0F2A4A] font-bold py-3 rounded-md hover:bg-[#e0b266] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {loading ? (
+                  <span className="inline-flex items-center gap-2 justify-center"><Loader2 size={16} className="animate-spin" /> Starting…</span>
+                ) : (
+                  "Yes — Design My Ad for $49.95"
+                )}
+              </button>
 
-          <p className="mt-3 text-xs text-gray-500 flex items-center justify-center gap-1.5">
-            <Shield size={12} /> Secure checkout. After payment we'll ask for your logo and business info.
-          </p>
+              <p className="mt-3 text-xs text-gray-500 flex items-center justify-center gap-1.5">
+                <Shield size={12} /> Secure checkout. After payment we'll ask for your logo and business info.
+              </p>
+            </>
+          ) : (
+            <p role="status" className="mt-6 rounded-md border-2 border-[#D4A24C] bg-[#FFF8EC] px-4 py-3 text-center text-sm font-semibold text-[#0F2A4A]">
+              {CARD_PAUSED_MESSAGE}
+            </p>
+          )}
         </div>
       </main>
       <BizFooter />

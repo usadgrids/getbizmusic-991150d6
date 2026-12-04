@@ -6,6 +6,7 @@ import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib
 import { AD_PLANS } from "@/lib/biz-utils";
 import { DESIGN_PRICE_CENTS } from "@/lib/design.functions";
 import { membershipActivatedFields, membershipPendingFields } from "@/lib/membership-lifecycle";
+import { CARD_CHECKOUT_ENABLED, CARD_PAUSED_MESSAGE } from "@/lib/card-checkout";
 
 const ZELLE_PHONE = "619-707-0467";
 
@@ -57,6 +58,7 @@ export const createAdCheckout = createServerFn({ method: "POST" })
     return schema.parse(data);
   })
   .handler(async ({ data }): Promise<CheckoutResult> => {
+    if (!CARD_CHECKOUT_ENABLED) throw new Error(CARD_PAUSED_MESSAGE);
     try {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const stripe = createStripeClient(data.environment);

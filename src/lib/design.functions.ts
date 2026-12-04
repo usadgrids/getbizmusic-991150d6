@@ -3,6 +3,7 @@ import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
+import { CARD_CHECKOUT_ENABLED, CARD_PAUSED_MESSAGE } from "@/lib/card-checkout";
 
 export const DESIGN_PRICE_CENTS = 4995;
 export const DESIGN_DISCLOSURE_VERSION = "v1";
@@ -37,6 +38,7 @@ export const createDesignCheckout = createServerFn({ method: "POST" })
     }).parse(data)
   )
   .handler(async ({ data }): Promise<CheckoutResult> => {
+    if (!CARD_CHECKOUT_ENABLED) throw new Error(CARD_PAUSED_MESSAGE);
     try {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const stripe = createStripeClient(data.environment);

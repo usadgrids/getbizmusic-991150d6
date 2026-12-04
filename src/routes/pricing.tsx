@@ -15,6 +15,7 @@ import { AD_PLANS, INDUSTRIES, isReligiousIndustry, type AdPlan } from "@/lib/bi
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import zelleQr from "@/assets/zelle-qr.jpeg.asset.json";
 import { DESIGN_PRICE_CENTS } from "@/lib/design.functions";
+import { CARD_CHECKOUT_ENABLED, CARD_PAUSED_MESSAGE } from "@/lib/card-checkout";
 
 const pricingSearchSchema = z.object({
   city: z.string().trim().max(120).optional(),
@@ -64,7 +65,7 @@ function PricingPage() {
     if (designParam === "0" || designParam === "false") return false;
     return true; // default to professionally designed ad
   });
-  const [payMethod, setPayMethod] = useState<"card" | "zelle" | "pay_later">("card");
+  const [payMethod, setPayMethod] = useState<"card" | "zelle" | "pay_later">(CARD_CHECKOUT_ENABLED ? "card" : "zelle");
   const [ownerName, setOwnerName] = useState("");
   const [businessName, setBusinessName] = useState("");
   const [phone, setPhone] = useState("");
@@ -593,18 +594,25 @@ function PricingPage() {
           {!isReligious && (
             <div className="mb-5">
               <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-2">Payment method</div>
-              <div className="grid grid-cols-3 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setPayMethod("card")}
-                  className={`flex items-center justify-center gap-2 py-2.5 rounded-md text-sm font-semibold border-2 transition-colors ${
-                    payMethod === "card"
-                      ? "bg-[#0F2A4A] text-white border-[#0F2A4A]"
-                      : "bg-white text-[#0F2A4A] border-gray-300 hover:border-gray-400"
-                  }`}
-                >
-                  <CreditCard size={16} /> Card
-                </button>
+              {!CARD_CHECKOUT_ENABLED && (
+                <p role="status" className="mb-3 rounded-md border-2 border-[#D4A24C] bg-[#FFF8EC] px-3 py-2.5 text-center text-sm font-semibold text-[#0F2A4A]">
+                  {CARD_PAUSED_MESSAGE}
+                </p>
+              )}
+              <div className={`grid gap-2 ${CARD_CHECKOUT_ENABLED ? "grid-cols-3" : "grid-cols-2"}`}>
+                {CARD_CHECKOUT_ENABLED && (
+                  <button
+                    type="button"
+                    onClick={() => setPayMethod("card")}
+                    className={`flex items-center justify-center gap-2 py-2.5 rounded-md text-sm font-semibold border-2 transition-colors ${
+                      payMethod === "card"
+                        ? "bg-[#0F2A4A] text-white border-[#0F2A4A]"
+                        : "bg-white text-[#0F2A4A] border-gray-300 hover:border-gray-400"
+                    }`}
+                  >
+                    <CreditCard size={16} /> Card
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setPayMethod("zelle")}

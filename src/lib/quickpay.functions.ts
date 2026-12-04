@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 import { QUICK_PAY_CENTS, QUICK_PAY_DESCRIPTION } from "@/lib/quickpay";
+import { CARD_CHECKOUT_ENABLED, CARD_PAUSED_MESSAGE } from "@/lib/card-checkout";
 
 type QuickPayResult = { clientSecret: string } | { error: string };
 
@@ -27,6 +28,7 @@ export const createQuickPayCheckout = createServerFn({ method: "POST" })
       .parse(data)
   )
   .handler(async ({ data }): Promise<QuickPayResult> => {
+    if (!CARD_CHECKOUT_ENABLED) throw new Error(CARD_PAUSED_MESSAGE);
     try {
       const stripe = createStripeClient(data.environment);
       const metadata = {

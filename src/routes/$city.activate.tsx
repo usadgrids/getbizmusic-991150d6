@@ -17,6 +17,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import zelleQr from "@/assets/zelle-qr.jpeg.asset.json";
+import { CARD_CHECKOUT_ENABLED, CARD_PAUSED_MESSAGE } from "@/lib/card-checkout";
 import {
   DIRECTORY_CATEGORIES,
   isDirectoryCategory,
@@ -75,6 +76,7 @@ type BilledInfo = {
 };
 type PaymentChoice = "stripe" | "zelle" | "venmo" | "bill_later";
 type ArtworkChoice = "ours" | "customer" | "later";
+const DEFAULT_PAYMENT_METHOD: PaymentChoice = CARD_CHECKOUT_ENABLED ? "stripe" : "zelle";
 
 function CategoryActivatePage() {
   const search = Route.useSearch();
@@ -111,7 +113,7 @@ function CategoryActivatePage() {
   const [sms, setSms] = useState("");
   const [sameAsVoice, setSameAsVoice] = useState(true);
   const [agreed, setAgreed] = useState(false);
-  const [method, setMethod] = useState<PaymentChoice>("stripe");
+  const [method, setMethod] = useState<PaymentChoice>(DEFAULT_PAYMENT_METHOD);
   const [submitting, setSubmitting] = useState(false);
   const [artwork, setArtwork] = useState<ArtworkChoice>("ours");
   const [artworkFile, setArtworkFile] = useState<File | null>(null);
@@ -164,7 +166,7 @@ function CategoryActivatePage() {
     setSms("");
     setSameAsVoice(true);
     setAgreed(false);
-    setMethod("stripe");
+    setMethod(DEFAULT_PAYMENT_METHOD);
     setArtwork("ours");
     setArtworkFile(null);
     setClientSecret(null);
@@ -199,7 +201,7 @@ function CategoryActivatePage() {
 
   // "Pay now" link from the invoice email: open card checkout straight away.
   useEffect(() => {
-    if (!search.pay || !search.code) return;
+    if (!CARD_CHECKOUT_ENABLED || !search.pay || !search.code) return;
     (async () => {
       try {
         const res = await payInvoiceFn({
@@ -604,8 +606,16 @@ function CategoryActivatePage() {
 
           <div>
             <div className="text-xs uppercase tracking-wider font-bold text-gray-500 mb-2">Payment method</div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {(["stripe", "zelle", "venmo", "bill_later"] as const).map((m) => (
+            {!CARD_CHECKOUT_ENABLED && (
+              <p role="status" className="mb-3 rounded-lg border-2 border-[#D4A24C] bg-[#FFF8EC] px-3 py-2.5 text-center text-sm font-semibold text-[#0F2A4A]">
+                {CARD_PAUSED_MESSAGE}
+              </p>
+            )}
+            <div className={`grid grid-cols-2 gap-2 ${CARD_CHECKOUT_ENABLED ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
+              {(CARD_CHECKOUT_ENABLED
+                ? (["stripe", "zelle", "venmo", "bill_later"] as const)
+                : (["zelle", "venmo", "bill_later"] as const)
+              ).map((m) => (
                 <button
                   key={m}
                   type="button"

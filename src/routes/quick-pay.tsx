@@ -11,6 +11,7 @@ import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { BizFooter } from "@/components/biz/BizFooter";
 import homeHero from "@/assets/SD-Business-3.png.asset.json";
 import zelleQr from "@/assets/zelle-qr.jpeg.asset.json";
+import { CARD_CHECKOUT_ENABLED, CARD_PAUSED_MESSAGE } from "@/lib/card-checkout";
 
 const searchSchema = z.object({
   session_id: z.string().trim().max(200).optional(),
@@ -184,21 +185,29 @@ function QuickPayPage() {
                 <Field label="Business Cell Phone Number" value={phone} onChange={setPhone} placeholder="(619) 555-0123" type="tel" />
               </div>
 
-              <button
-                onClick={payNow}
-                disabled={!canPay}
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0F2A4A] px-8 py-4 font-[Sora] text-base font-bold uppercase tracking-[0.12em] text-[#D4A24C] shadow-lg transition hover:bg-[#16213e] disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {loading ? <Loader2 className="animate-spin" size={18} /> : <CreditCard size={18} />}
-                Pay Now {AMOUNT_LABEL}
-              </button>
-              <div className="mt-4 flex items-center justify-center gap-2">
-                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0F2A4A]/60">We accept</span>
-                <CardLogos />
-              </div>
-              <p className="mt-3 flex items-center justify-center gap-2 text-center text-xs text-[#0F2A4A]/60">
-                <ShieldCheck size={14} /> Secure card payment. One-time charge — no subscription.
-              </p>
+              {CARD_CHECKOUT_ENABLED ? (
+                <>
+                  <button
+                    onClick={payNow}
+                    disabled={!canPay}
+                    className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0F2A4A] px-8 py-4 font-[Sora] text-base font-bold uppercase tracking-[0.12em] text-[#D4A24C] shadow-lg transition hover:bg-[#16213e] disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {loading ? <Loader2 className="animate-spin" size={18} /> : <CreditCard size={18} />}
+                    Pay Now {AMOUNT_LABEL}
+                  </button>
+                  <div className="mt-4 flex items-center justify-center gap-2">
+                    <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0F2A4A]/60">We accept</span>
+                    <CardLogos />
+                  </div>
+                  <p className="mt-3 flex items-center justify-center gap-2 text-center text-xs text-[#0F2A4A]/60">
+                    <ShieldCheck size={14} /> Secure card payment. One-time charge — no subscription.
+                  </p>
+                </>
+              ) : (
+                <p role="status" className="mt-6 rounded-xl border-2 border-[#D4A24C] bg-[#FFF8EC] px-4 py-3 text-center text-sm font-semibold text-[#0F2A4A]">
+                  {CARD_PAUSED_MESSAGE}
+                </p>
+              )}
             </div>
 
             {/* QR payment options */}

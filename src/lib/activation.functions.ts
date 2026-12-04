@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { type StripeEnv, createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
+import { CARD_CHECKOUT_ENABLED, CARD_PAUSED_MESSAGE } from "@/lib/card-checkout";
 
 const SIGNED_URL_TTL = 60 * 60;
 const SITE_URL = "https://www.getbizmusic.com";
@@ -162,6 +163,7 @@ export const submitActivation = createServerFn({ method: "POST" })
   })
 
   .handler(async ({ data }): Promise<ActivationSubmitResult> => {
+    if (!CARD_CHECKOUT_ENABLED && data.paymentMethod === "stripe") throw new Error(CARD_PAUSED_MESSAGE);
     try {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const code = normalizeCode(data.code);
@@ -498,6 +500,7 @@ export const payActivationInvoice = createServerFn({ method: "POST" })
       .parse(d),
   )
   .handler(async ({ data }): Promise<{ ok: true; clientSecret: string } | { ok: false; error: string }> => {
+    if (!CARD_CHECKOUT_ENABLED) throw new Error(CARD_PAUSED_MESSAGE);
     try {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const code = normalizeCode(data.code);
