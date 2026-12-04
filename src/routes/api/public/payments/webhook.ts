@@ -15,6 +15,14 @@ const PLAN_SECONDS: Record<string, number> = {
 
 const SITE_URL = 'https://www.getbizmusic.com';
 
+// Sister site AskNationalCity.com shares this Stripe account; its checkouts
+// always carry metadata.business_id and client_reference_id. Ours never do.
+export function isForeignSession(session: any): boolean {
+  const bid = session?.metadata?.business_id;
+  const ref = session?.client_reference_id;
+  return (typeof bid === "string" && bid.length > 0) || (typeof ref === "string" && ref.length > 0);
+}
+
 async function sendPaymentReceipt(params: {
   email: string;
   plan: string;
@@ -283,6 +291,11 @@ async function handleDisputeCreated(dispute: any, env: StripeEnv) {
     console.error("dispute lookup failed:", e);
   }
 
+  if (!adPayment) {
+    console.log("Ignoring dispute with no Get Biz Music order", dispute.id);
+    return;
+  }
+
   const receiptUrl: string | null = dispute.evidence?.receipt ?? null;
   const submission = adPayment?.submission?.[0] ?? adPayment?.submission ?? null;
 
@@ -435,6 +448,10 @@ async function handleWebhook(req: Request, env: StripeEnv) {
     case "checkout.session.completed":
     case "checkout.session.async_payment_succeeded": {
       const session = event.data.object;
+      if (isForeignSession(session)) {
+        console.log("Ignoring non-GetBizMusic session", session.id);
+        break;
+      }
       if (session?.metadata?.order_type === "design") {
         await handleDesignCheckoutCompleted(session, env);
       } else {
